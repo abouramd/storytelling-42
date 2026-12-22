@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #050505;
+  --color-surface: #0d0d0d;
+  --color-teal: #00babc;
+  --color-paper: #f5f5f5;
+  --color-soft: #a1a1aa;
+  --color-muted: #71717a;
+  --color-line: rgb(255 255 255 / 0.08);
+
+  --font-display: var(--font-space-grotesk), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    color-scheme: dark;
+    scrollbar-color: #2a2a2d var(--color-ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-teal);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  button,
+  select {
+    cursor: pointer;
+  }
+}
+
+@custom-variant short (@media (max-height: 740px));
+
+@utility shell {
+  width: 100%;
+  max-width: 86rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+@utility title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5.2vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+@utility glass {
+  background: linear-gradient(rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01)), rgb(13 13 13 / 0.72);
+  border: 1px solid var(--color-line);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09);
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.ambient {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(0 186 188 / 0.1), transparent);
+}
+
+.spot {
+  position: absolute;
+  top: -16rem;
+  left: -16rem;
+  width: 32rem;
+  height: 32rem;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(closest-side, rgb(0 186 188 / 0.17), transparent);
+  transform: translate3d(var(--x, 0), var(--y, 0), 0);
+  transition: opacity 0.4s;
+}
+
+@media (hover: hover) {
+  .spotlit:hover .spot {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
